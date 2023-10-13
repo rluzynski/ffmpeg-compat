@@ -10,15 +10,15 @@
 Summary:        Digital VCR and streaming server
 Name:           ffmpeg-compat
 Version:        0.6.7
-Release:        12%{?dist}
+Release:        14%{?dist}
 %if 0%{?_with_amr:1}
 License:        GPLv3+
 %else
 License:        GPLv2+
 %endif
 Group:          Applications/Multimedia
-URL:            http://ffmpeg.org/
-Source0:        http://ffmpeg.org/releases/ffmpeg-%{version}.tar.bz2
+URL:            https://ffmpeg.org/
+Source0:        https://ffmpeg.org/releases/ffmpeg-%{version}.tar.bz2
 Source1:        ffmpeg-snapshot.sh
 Patch0:         ffmpeg-0.6.6-compile-fix.patch
 Patch1:         0001-Fix-build-when-seletected-fpu-is-not-neon-on-arm.patch
@@ -27,7 +27,7 @@ Patch3:         ffmpeg-arm-fix.patch
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires:  bzip2-devel
-%{?!_without_dirac:BuildRequires: dirac-devel}
+%{?_with_dirac:BuildRequires: dirac-devel}
 %{?_with_faac:BuildRequires: faac-devel}
 BuildRequires:  gsm-devel
 BuildRequires:  lame-devel
@@ -93,7 +93,7 @@ This package contains development files for %{name}
     %{?_with_amr:--enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libvo-amrwbenc --enable-version3} \\\
     --enable-bzlib \\\
     --enable-libdc1394 \\\
-    %{?!_without_dirac:--enable-libdirac} \\\
+    %{?_with_dirac:--enable-libdirac} \\\
     %{?_with_faac:--enable-libfaac --enable-nonfree} \\\
     --enable-libgsm \\\
     --enable-libmp3lame \\\
@@ -237,6 +237,11 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Fri Oct 13 2023 Rafal Luzynski <digitalfreak@lingonborough.com> - 0.6.7-14
+- Changed upstream sources location from "http" to "https"
+- Build without libdirac by default
+- Rebuilt for Fedora 30
+
 * Sat Sep 15 2018 Rafal Luzynski <digitalfreak@lingonborough.com> - 0.6.7-12
 - Added "BuildRequires: gcc-c++"
 - Rebuilt for Fedora 28
