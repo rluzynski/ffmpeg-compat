@@ -10,7 +10,7 @@
 Summary:        Digital VCR and streaming server
 Name:           ffmpeg-compat
 Version:        0.6.7
-Release:        14%{?dist}
+Release:        16%{?dist}
 %if 0%{?_with_amr:1}
 License:        GPLv3+
 %else
@@ -237,6 +237,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Fri Feb 16 2024 Rafal Luzynski <digitalfreak@lingonborough.com> - 0.6.7-16
+- Rebuilt for Fedora 32
+
 * Fri Oct 13 2023 Rafal Luzynski <digitalfreak@lingonborough.com> - 0.6.7-14
 - Changed upstream sources location from "http" to "https"
 - Build without libdirac by default
