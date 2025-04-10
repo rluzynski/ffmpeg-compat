@@ -7,10 +7,21 @@
 %global _without_vaapi 1
 %endif
 
+# Opt out from LTO (Link Time Optimization) due to asm issue
+%ifarch %{ix86} %{arm} x86_64
+%bcond_with lto
+%else
+%bcond_without lto
+%endif
+
+%if %{without lto}
+%global _lto_cflags %{nil}
+%endif
+
 Summary:        Digital VCR and streaming server
 Name:           ffmpeg-compat
 Version:        0.6.7
-Release:        16%{?dist}
+Release:        18%{?dist}
 %if 0%{?_with_amr:1}
 License:        GPLv3+
 %else
@@ -106,6 +117,7 @@ This package contains development files for %{name}
     %{?_with_vpx:--enable-libvpx} \\\
     %{!?_without_x264:--enable-libx264} \\\
     --enable-libxvid \\\
+    %{?_with_lto:--enable-lto} \\\
     --enable-x11grab \\\
     --enable-avfilter \\\
     --enable-avfilter-lavf \\\
@@ -136,6 +148,7 @@ pushd generic
 %endif
 %ifarch %{ix86} x86_64
     --enable-runtime-cpudetect \
+    --enable-pic \
 %endif
 %ifarch ppc
     --cpu=g3 \
@@ -237,6 +250,11 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Thu Apr 10 2025 Rafal Luzynski <digitalfreak@lingonborough.com> - 0.6.7-18
+- Opt out from LTO on x86_64
+- Add -fPIC when compiling for x86_64
+- Rebuilt for Fedora 34
+
 * Fri Feb 16 2024 Rafal Luzynski <digitalfreak@lingonborough.com> - 0.6.7-16
 - Rebuilt for Fedora 32
 
