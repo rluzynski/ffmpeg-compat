@@ -21,7 +21,7 @@
 Summary:        Digital VCR and streaming server
 Name:           ffmpeg-compat
 Version:        0.6.7
-Release:        20%{?dist}
+Release:        22%{?dist}
 %if 0%{?_with_amr:1}
 License:        GPLv3+
 %else
@@ -250,6 +250,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Wed Jul 08 2026 Rafal Luzynski <digitalfreak@lingonborough.com> - 0.6.7-22
+- Rebuilt for Fedora 38
+
 * Tue Jun 23 2026 Rafal Luzynski <digitalfreak@lingonborough.com> - 0.6.7-20
 - Rebuilt for Fedora 36
 
